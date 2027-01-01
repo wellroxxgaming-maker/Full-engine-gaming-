@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D0F12">
+
+    <android.opengl.GLSurfaceView
+        android:id="@+id/viewport"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        android:background="#BB14181F"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="6dp"
+        android:text="WellRoxx Engine Beta Ready"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnImport"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="PBR/SVG"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnShaderCycle"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:text="Shader/Lang"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnHornBrake"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:text="Horn"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnGearAccel"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:text="Gear+"
+            android:textSize="11sp" />
+    </LinearLayout>
+</FrameLayout>
