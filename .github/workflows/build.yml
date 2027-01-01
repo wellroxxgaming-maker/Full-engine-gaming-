@@ -1,0 +1,61 @@
+name: Build WellRoxx Engine APK & Pack2
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK & NDK
+        uses: android-actions/setup-android@v3
+        with:
+          ndk-version: "27.0.12077973"
+          cmake-version: "3.22.1"
+
+      - name: Compile Vulkan Shaders
+        run: |
+          mkdir -p app/src/main/assets/shaders app/src/main/assets/chunks
+          if command -v glslc >/dev/null 2>&1; then
+            glslc shaders/pbr_clearcoat.vert -o app/src/main/assets/shaders/pbr_clearcoat.vert.spv || true
+            glslc shaders/pbr_clearcoat.frag -o app/src/main/assets/shaders/pbr_clearcoat.frag.spv || true
+            glslc shaders/universal_foliage_pbr.frag -o app/src/main/assets/shaders/universal_foliage_pbr.frag.spv || true
+          fi
+          echo '{"engine":"WELLROXX_DESIGN_ENGINE","version":"0.9-beta"}' > app/src/main/assets/chunks/manifest.json
+
+      - name: Build Universal & Elite Debug APKs
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g"
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleUniversalDebug assembleEliteDebug --stacktrace
+
+      - name: Package Pack 2 Chunks
+        run: |
+          mkdir -p dist/pack2
+          cp -r app/src/main/assets/chunks dist/pack2/chunks
+          cp -r shaders dist/pack2/shaders
+          (cd dist/pack2 && zip -r ../wellroxx-pack2-assets.zip .)
+
+      - name: Upload APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: wellroxx-apks
+          path: app/build/outputs/apk/*debug/*.apk
+
+      - name: Upload Pack 2 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wellroxx-pack2-assets
+          path: dist/wellroxx-pack2-assets.zip
